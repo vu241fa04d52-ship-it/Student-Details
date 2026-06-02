@@ -1,0 +1,42 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Home</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <h1>Student Details</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input type="text" name="name" placeholder="Enter Name"><br><br>
+        <input type="text" name="rollnumber" placeholder="Enter Roll Number"><br><br>
+        <input type="text" name="dept" placeholder="Enter Department"><br><br>
+        <input type="text" name="mobileno" placeholder="Enter Mobile Number"><br><br>
+        <input type="number" name="age" placeholder="Enter Age"><br><br>
+        <button type="submit">Submit</button><br><br>
+
+    </form>
+
+    <hr>
+
+    {% for student in students %}
+
+        <h2>Name: {{ student.name }}</h2>
+        <h3>Roll Number: {{ student.rollnumber }}</h3>
+        <h3>Department: {{ student.dept }}</h3>
+        <h3>Mobile Number: {{ student.mobileno }}</h3>
+        <h3>Age: {{ student.age }}</h3>
+
+        <hr>
+
+    {% endfor %}
+
+</body>
+</html>
